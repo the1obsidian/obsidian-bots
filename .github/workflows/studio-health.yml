@@ -6,4 +6,20 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS -o /dev/null -w "%{http_code}\n" https://happywon-studio.pages.dev
+      - name: Ping Studio (3 tries)
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://happywon-studio.pages.dev || echo 000)
+            echo "try $i: $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          exit 1
+      - name: Alert Discord on failure
+        if: failure()
+        env: {DISCORD_WEBHOOK: "${{ secrets.DISCORD_WEBHOOK }}"}
+        run: |
+          [ -z "$DISCORD_WEBHOOK" ] && echo "no webhook secret; skipping alert" && exit 0
+          curl -s -H "Content-Type: application/json" -H "User-Agent: Obsidian-Bots/1.0" \
+            -d '{"username":"aiArtist","content":"⚠️ Obsidian AI Studio health check FAILED: https://happywon-studio.pages.dev did not return 200 (3 tries)."}' \
+            "$DISCORD_WEBHOOK"
