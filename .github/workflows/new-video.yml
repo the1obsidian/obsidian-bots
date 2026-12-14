@@ -2,12 +2,20 @@ name: New video announcer
 on:
   schedule: [{cron: "*/30 * * * *"}]
   workflow_dispatch:
+permissions:
+  contents: write
+concurrency: new-video
 jobs:
   announce:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check RSS and announce new video
+      - name: Check RSS and announce new videos
         env: {DISCORD_WEBHOOK: "${{ secrets.DISCORD_WEBHOOK }}"}
         run: python3 announce.py
-      - run: git config user.name bot && git config user.email bot@users.noreply.github.com && git add seen.txt && git diff --cached --quiet || (git commit -m "seen video" && git push)
+      - name: Save seen state
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add seen.txt
+          git diff --cached --quiet || (git commit -m "seen video" && git push)
