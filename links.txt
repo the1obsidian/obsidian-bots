@@ -1,0 +1,15 @@
+# Every public link that must keep working. One per line.
+https://the1obsidian.github.io/obsidian-shop/
+https://the1obsidian.github.io/obsidian-studio-page/
+https://happywon-studio.pages.dev
+https://www.youtube.com/@1aiartist
+https://discord.gg/YZTPCbgVPg
+https://patreon.com/the1obsidian
+https://payhip.com/b/72Up0
+https://a.co/d/0gwKm7lv
+https://github.com/the1obsidian
+https://github.com/the1obsidian/obsidian-assembler
+https://github.com/the1obsidian/emotion-tag-voice
+https://github.com/the1obsidian/obsidian-prompt-kit
+https://github.com/the1obsidian/obsidian-bots
+https://github.com/the1obsidian/obsidian-shop
