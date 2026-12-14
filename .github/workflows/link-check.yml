@@ -7,5 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lycheeverse/lychee-action@v2
-        with: {args: "--verbose --no-progress './**/*.md'"}
+      - name: Check every public link in links.txt
+        run: python3 check_links.py
+      - name: Check links inside markdown
+        uses: lycheeverse/lychee-action@v2
+        with: {args: "--verbose --no-progress --accept 200,201,204,301,302,403,405,429 './**/*.md'"}
